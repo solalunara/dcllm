@@ -67,6 +67,8 @@ The Make pipeline creates these derived files:
 | `messages/messages.json` | All source messages, chronologically sorted |
 | `messages/messages_grouped.json` | Messages from the same channel grouped within one minute |
 | `messages/messages_incl_wordcount.json` | Grouped messages with `Word Count` |
+| `messages/messages_filtered.json` | Messages retained for training |
+| `messages/messages_removed.json` | Messages removed by configured filter rules |
 
 The `messages/` directory and training outputs are gitignored.
 
@@ -83,6 +85,7 @@ This runs:
 - `merge_messages.py`
 - `group_messages.py`
 - `add_word_count.py`
+- `filter_messages.py`
 - `word_counts.py`
 
 The analysis creates:
@@ -96,12 +99,17 @@ Run individual preprocessing targets as needed:
 make messages/messages.json
 make messages/messages_grouped.json
 make messages/messages_incl_wordcount.json
+make messages/messages_filtered.json
 make data_analysis/word_counts.png
 ```
 
+## Filtering
+
+The filtering stage reads `REMOVE_PHRASES`, `CENSOR_PHRASES`, and `REPLACE_PHRASES` from `data_analysis/filter_messages.py`. Configure those lists for the dataset you intend to process; keep private or identifying filter values out of tracked changes.
+
 ## Train
 
-After creating `messages/messages_incl_wordcount.json`, run:
+After creating `messages/messages_filtered.json`, run:
 
 ```bash
 make train
@@ -114,7 +122,7 @@ To configure training directly:
 ```bash
 .venv/bin/python training/finetune_from_messages.py \
   --model-id google/gemma-3-1b-it \
-  --data-file messages/messages_incl_wordcount.json \
+  --data-file messages/messages_filtered.json \
   --output-dir training/output/gemma-3-1b-it-qlora \
   --epochs 1 \
   --batch-size 1 \

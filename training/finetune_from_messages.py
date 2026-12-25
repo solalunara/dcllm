@@ -17,7 +17,7 @@ from transformers import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_ID = "google/gemma-3-1b-it"
-DEFAULT_DATA_FILE = PROJECT_ROOT / "messages" / "messages_incl_wordcount.json"
+DEFAULT_DATA_FILE = PROJECT_ROOT / "messages" / "messages_filtered.json"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "training" / "output" / "gemma-3-1b-it-qlora"
 
 

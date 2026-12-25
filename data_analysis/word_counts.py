@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-INPUT_PATH = PROJECT_ROOT / "messages" / "messages_incl_wordcount.json"
+INPUT_PATH = PROJECT_ROOT / "messages" / "messages_filtered.json"
 OUTPUT_PATH = PROJECT_ROOT / "data_analysis" / "word_counts.png"
 CUMULATIVE_OUTPUT_PATH = PROJECT_ROOT / "data_analysis" / "cumulative_word_counts.png"
 
@@ -51,7 +51,7 @@ def main():
     axis.set_xscale("log")
     axis.set_yscale("log")
     axis.set(
-        title="Word Counts in Grouped Messages (Log-Log)",
+        title="Word Counts in Filtered Messages (Log-Log)",
         xlabel="Word count",
         ylabel="Number of messages",
     )
