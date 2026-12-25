@@ -1,0 +1,6 @@
+.venv/
+messages/
+training/__pycache__/
+*.pyc
+*.safetensors
+training/output/
